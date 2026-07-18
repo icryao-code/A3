@@ -1,0 +1,280 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 楷体字体本地加载失败时的降级 */
+@font-face {
+  font-family: "KaiTi";
+  font-display: swap;
+  src: local("KaiTi"), local("STKaiti"), local("FangSong"), local("STFangsong");
+}
+
+:root {
+  --paper: #f7f3ee;
+  --paper-card: #faf8f5;
+  --ink: #2c3e3b;
+  --ink-faint: #8b7f72;
+  --ink-line: #e6ddd0;
+  --seal: #a0794c;
+  --seal-vermilion: #c4704a;
+  --bamboo: #7a9e7b;
+}
+
+html, body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.75;
+}
+
+/* 宣纸纹理：用多层渐变模拟 */
+body {
+  background-image:
+    radial-gradient(rgba(160, 121, 76, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(40, 30, 20, 0.025) 1px, transparent 1.2px),
+    linear-gradient(180deg, rgba(255,250,242,0.4), rgba(247,243,238,0));
+  background-size: 22px 22px, 33px 33px, 100% 100%;
+  background-position: 0 0, 11px 11px, 0 0;
+  min-height: 100vh;
+}
+
+/* 标题前的暖褐色细竖线 */
+.title-bar {
+  border-left: 3px solid var(--seal);
+  padding-left: 12px;
+}
+
+/* 卡片底色与极淡阴影 */
+.paper-card {
+  background-color: var(--paper-card);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 2px 6px rgba(40, 30, 20, 0.04);
+  transition: box-shadow 240ms ease, transform 240ms ease;
+}
+.paper-card:hover {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 16px rgba(40, 30, 20, 0.07);
+}
+
+/* 枯笔分割线 */
+.divider-dry {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ink-line) 20%, var(--ink-line) 80%, transparent);
+}
+
+/* 楷体大标题 */
+.font-kai {
+  font-family: "KaiTi", "STKaiti", "FangSong", "STFangsong", serif;
+}
+
+/* 印章样式（红章 + 边框） */
+.seal-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--seal-vermilion);
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-family: "KaiTi", "STKaiti", serif;
+  letter-spacing: 0.05em;
+  background: rgba(196, 112, 74, 0.06);
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 1px 0 rgba(120, 50, 30, 0.15));
+}
+.seal-stamp.grayscale {
+  color: #a89a8a;
+  background: rgba(120, 110, 95, 0.04);
+}
+
+/* 选项按钮（题库用） */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--ink-line);
+  background: var(--paper-card);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  transition: all 160ms ease;
+}
+.choice:hover {
+  border-color: var(--seal);
+  background: #fbf6ee;
+}
+.choice .label {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink-line);
+  border-radius: 50%;
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 16px;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+.choice.correct {
+  border-color: var(--bamboo);
+  background: rgba(122, 158, 123, 0.08);
+}
+.choice.correct .label {
+  border-color: var(--bamboo);
+  color: var(--bamboo);
+}
+.choice.wrong {
+  border-color: var(--seal-vermilion);
+  background: rgba(196, 112, 74, 0.08);
+}
+.choice.wrong .label {
+  border-color: var(--seal-vermilion);
+  color: var(--seal-vermilion);
+}
+.choice.disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* 进度圆环 */
+.ink-ring {
+  filter: drop-shadow(0 1px 0 rgba(120, 90, 50, 0.15));
+}
+
+/* 山形图填色 */
+.mountain-fill {
+  fill: url(#mountainGradient);
+}
+
+/* 卷轴条 */
+.scroll-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.scroll-bar .body {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  background: linear-gradient(180deg, #f1e8d8, #e9dfcc);
+  border: 1px solid #d8c9b0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.scroll-bar .body::before,
+.scroll-bar .body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: linear-gradient(180deg, #b58a55, #8c6638);
+}
+.scroll-bar .body::before { left: 0; border-right: 1px solid #6f4d28; }
+.scroll-bar .body::after { right: 0; border-left: 1px solid #6f4d28; }
+.scroll-bar .fill {
+  position: absolute;
+  inset: 4px 8px;
+  background: repeating-linear-gradient(90deg, rgba(160,121,76,0.18) 0 6px, transparent 6px 12px);
+}
+
+/* 数字加大字距 */
+.data-num {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  letter-spacing: 0.06em;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(160, 121, 76, 0.25); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(160, 121, 76, 0.4); }
+
+/* 按钮主色 */
+.btn-primary {
+  background: var(--seal);
+  color: #faf8f5;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-family: "KaiTi", "STKaiti", serif;
+  letter-spacing: 0.08em;
+  border: 1px solid #8a6638;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+.btn-primary:hover {
+  background: #8a6638;
+}
+.btn-primary:disabled {
+  background: #c9b8a0;
+  border-color: #c9b8a0;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: 1px solid var(--ink-line);
+  cursor: pointer;
+  font-family: "KaiTi", "STKaiti", serif;
+  letter-spacing: 0.08em;
+  transition: all 180ms ease;
+}
+.btn-ghost:hover {
+  border-color: var(--seal);
+  background: #fbf6ee;
+}
+
+/* 答题反馈面板 */
+.feedback-panel {
+  padding: 16px 20px;
+  border-radius: 6px;
+  border-left: 3px solid var(--seal);
+  background: rgba(160, 121, 76, 0.06);
+  font-family: "KaiTi", "STKaiti", serif;
+}
+.feedback-panel.ok { border-left-color: var(--bamboo); background: rgba(122, 158, 123, 0.08); }
+.feedback-panel.bad { border-left-color: var(--seal-vermilion); background: rgba(196, 112, 74, 0.08); }
+
+/* 输入框 */
+.input-paper {
+  width: 100%;
+  background: var(--paper-card);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 180ms ease;
+}
+.input-paper:focus { border-color: var(--seal); }
+
+/* 导航链接 */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 4px;
+  color: var(--ink-faint);
+  font-family: "KaiTi", "STKaiti", serif;
+  letter-spacing: 0.06em;
+  font-size: 15px;
+  transition: all 160ms ease;
+}
+.nav-link:hover {
+  color: var(--ink);
+  background: rgba(160, 121, 76, 0.06);
+}
+.nav-link.active {
+  color: var(--ink);
+  background: rgba(160, 121, 76, 0.12);
+  border-left: 2px solid var(--seal);
+  padding-left: 12px;
+}

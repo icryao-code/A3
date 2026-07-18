@@ -1,0 +1,1 @@
+﻿import { BadgesGrid } from "@/components/BadgeStamp"; export default function Page() { return <div className="px-4 md:px-8 py-6 max-w-6xl mx-auto"><div className="title-bar mb-5"><h1 className="font-kai text-2xl text-ink tracking-title">成就 · 徽章</h1><p className="text-xs text-ink-faint font-kai mt-1">一枚印章，一段功夫</p></div><BadgesGrid /></div>; }
